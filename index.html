@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>NovaX Challenge List (NCL)</title>
+<style>
+body{font-family:Arial;background:#0e1117;color:#fff;padding:20px}
+.level{display:flex;align-items:center;border-bottom:1px solid #333;padding:10px 0}
+.level img{width:80px;height:80px;border-radius:8px;margin-right:15px}
+.rank{font-size:20px;width:40px}
+.info h3{margin:0}
+.info p{margin:2px 0;color:#aaa}
+</style>
+</head>
+<body>
+
+<h1>NovaX Challenge List (NCL) — Top 75</h1>
+
+<div id="list"></div>
+
+<script>
+const data = [
+  {
+    name:"Ejemplo Challenge",
+    creator:"NovaX",
+    verifier:"NovaX",
+    diff:100,
+    video:"https://youtube.com",
+    img:"https://i.imgur.com/1X4h7Yp.png"
+  }
+];
+
+function render(){
+  const list=document.getElementById("list");
+  list.innerHTML="";
+  data.sort((a,b)=>b.diff-a.diff);
+  data.forEach((d,i)=>{
+    list.innerHTML+=`
+      <div class="level">
+        <div class="rank">#${i+1}</div>
+        <img src="${d.img}">
+        <div class="info">
+          <h3>${d.name}</h3>
+          <p>${d.creator} • ${d.verifier}</p>
+          <a href="${d.video}" target="_blank">Ver video</a>
+        </div>
+      </div>`;
+  });
+}
+render();
+</script>
+
+</body>
+</html>
